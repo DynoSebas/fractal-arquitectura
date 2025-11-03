@@ -17,23 +17,24 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-light)] border-b border-[var(--color-accent)]/20 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex justify-between items-center h-24">
           <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
-            <Logo showSubtitle={false} />
+            <Logo showSubtitle={false} size="small" />
           </Link>
           
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-12">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${
                   pathname === link.href
-                    ? "text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-1"
-                    : "text-[var(--color-secondary)] hover:text-[var(--color-primary)]"
+                    ? "text-[var(--color-secondary)]"
+                    : "text-[var(--color-secondary)]/70 hover:text-[var(--color-secondary)]"
                 }`}
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
               >
                 {link.label}
               </Link>
@@ -44,7 +45,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
+            className="md:hidden text-[var(--color-secondary)] transition-colors"
             aria-label="Menu"
           >
             {isMenuOpen ? (
@@ -82,18 +83,19 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-[var(--color-light)] border-t border-[var(--color-accent)]/20">
-          <div className="px-4 pt-2 pb-4 space-y-2">
+        <div className="md:hidden bg-white border-t border-gray-100">
+          <div className="px-6 pt-4 pb-6 space-y-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className={`block py-2 text-sm font-medium transition-colors ${
+                className={`block py-2 text-sm font-medium tracking-wide uppercase transition-colors ${
                   pathname === link.href
-                    ? "text-[var(--color-primary)]"
-                    : "text-[var(--color-secondary)] hover:text-[var(--color-primary)]"
+                    ? "text-[var(--color-secondary)]"
+                    : "text-[var(--color-secondary)]/70 hover:text-[var(--color-secondary)]"
                 }`}
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
               >
                 {link.label}
               </Link>

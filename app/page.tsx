@@ -1,82 +1,257 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
 
 export default function Home() {
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-accent)] to-[var(--color-secondary)]">
-        <div className="absolute inset-0 bg-black/20"></div>
+    <div className="pt-0">
+      {/* Hero Section - Estilo minimalista con fondo oscuro */}
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+        {/* Imagen de fondo arquitectónica */}
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
         
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mb-8 flex justify-center">
-            <Logo 
-              showSubtitle={true}
-              className="items-center"
-              size="large"
-            />
-          </div>
+        <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 text-center">
+          <h1 
+            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 tracking-tight leading-tight"
+            style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+          >
+            MANIFESTANDO IDEAS A TRAVÉS DE LA ARQUITECTURA
+          </h1>
           
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
             Diseño, planeación y desarrollo urbano con enfoque humano y sostenible.
           </p>
           
           <Link
             href="/portafolio"
-            className="inline-block px-8 py-4 bg-[var(--color-primary)] text-white font-semibold rounded-lg hover:bg-[var(--color-dark)] transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+            className="inline-block px-12 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+            style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
           >
             Ver Portafolio
           </Link>
         </div>
-
-        {/* Decorative elements */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--color-light)] to-transparent"></div>
       </section>
 
-      {/* Secondary section - Values */}
-      <section className="py-20 bg-[var(--color-light)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="p-6">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[var(--color-accent)]/20 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-[var(--color-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold font-heading text-[var(--color-secondary)] mb-2">
-                Diseño Integral
-              </h3>
-              <p className="text-[var(--color-secondary)]/80">
-                Soluciones arquitectónicas que unen estética y funcionalidad
-              </p>
+      {/* Sección: Somos un socio estratégico */}
+      <section className="py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Columna izquierda - Imagen */}
+            <div className="relative h-[600px] bg-gray-100">
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
             </div>
-
-            <div className="p-6">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[var(--color-primary)]/20 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold font-heading text-[var(--color-secondary)] mb-2">
-                Planeación Urbana
-              </h3>
-              <p className="text-[var(--color-secondary)]/80">
-                Análisis y desarrollo de proyectos urbanos sostenibles
+            
+            {/* Columna derecha - Texto */}
+            <div>
+              <h2 
+                className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+              >
+                Somos un socio estratégico que une diseño y funcionalidad
+              </h2>
+              
+              <p className="text-lg text-[var(--color-secondary)]/80 mb-8 leading-relaxed">
+                Pensamos distinto, diseñamos con intención y proponemos soluciones que no temen salirse del molde.
               </p>
+              
+              <Link
+                href="/sobre-nosotros"
+                className="inline-block px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+              >
+                Quiero saber más
+              </Link>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="p-6">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[var(--color-accent)]/20 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold font-heading text-[var(--color-secondary)] mb-2">
-                Enfoque Humano
-              </h3>
-              <p className="text-[var(--color-secondary)]/80">
-                Proyectos diseñados pensando en las necesidades del usuario
+      {/* Sección: Aportamos valor desde el origen */}
+      <section className="py-32 bg-[var(--color-secondary)] text-white relative overflow-hidden">
+        {/* Elemento decorativo sutil */}
+        <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-[var(--color-accent)]/10"></div>
+        
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-16 mb-16">
+            {/* Columna izquierda */}
+            <div>
+              <h2 
+                className="text-4xl md:text-5xl font-bold mb-6 leading-tight"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+              >
+                Servicios
+                <br />
+                <span className="text-white/70">Aportamos valor desde el origen</span>
+              </h2>
+              
+              <p className="text-xl text-white/80 mb-8 leading-relaxed">
+                Diseñar para gustar es fácil. Diseñar para que funcione, eso es Fractal.
               </p>
+              
+              <Link
+                href="/contactanos"
+                className="inline-block px-8 py-4 bg-white text-[var(--color-secondary)] font-semibold tracking-wide uppercase hover:bg-white/90 transition-all duration-300"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+              >
+                Quiero saber más
+              </Link>
+            </div>
+            
+            {/* Columna derecha - Lista de servicios */}
+            <div className="space-y-6">
+              {[
+                "(01) Planeamos con visión de negocio",
+                "(02) Diseñamos con intención y carácter",
+                "(03) Ejecutamos con precisión técnica",
+                "(04) Coordinamos proyectos integrales",
+                "(05) Evaluamos viabilidad y factibilidades",
+                "(06) Integramos ingenierías y arquitectura",
+                "(07) Desarrollamos proyectos sustentables"
+              ].map((service, idx) => (
+                <div key={idx} className="text-lg text-white/90" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                  {service}
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          {/* Estadísticas */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-white/20">
+            <div>
+              <div className="text-5xl font-bold mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>+200K</div>
+              <div className="text-white/70 text-sm uppercase tracking-wide">m² construidos</div>
+            </div>
+            <div>
+              <div className="text-5xl font-bold mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>150K</div>
+              <div className="text-white/70 text-sm uppercase tracking-wide">m² en construcción</div>
+            </div>
+            <div>
+              <div className="text-5xl font-bold mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>07</div>
+              <div className="text-white/70 text-sm uppercase tracking-wide">años de experiencia</div>
+            </div>
+            <div>
+              <div className="text-5xl font-bold mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>+50</div>
+              <div className="text-white/70 text-sm uppercase tracking-wide">proyectos completados</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sección: Dominamos la vivienda vertical */}
+      <section className="py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-16">
+            <h2 
+              className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
+              style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+            >
+              Dominamos la arquitectura integral, sin limitarnos a ella
+            </h2>
+            
+            <p className="text-lg text-[var(--color-secondary)]/80 max-w-3xl leading-relaxed">
+              Nuestra experiencia abarca desde proyectos residenciales y comerciales hasta desarrollos urbanos complejos, siempre con un enfoque holístico que integra diseño, funcionalidad y sostenibilidad.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            {[1, 2].map((idx) => (
+              <div key={idx} className="relative h-[500px] bg-gray-100 group cursor-pointer">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                  <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                    Proyecto {idx}
+                  </h3>
+                  <p className="text-white/90">Ver detalles del proyecto</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center">
+            <Link
+              href="/portafolio"
+              className="inline-block px-8 py-4 border-2 border-[var(--color-secondary)] text-[var(--color-secondary)] font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)] hover:text-white transition-all duration-300"
+              style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+            >
+              Ver todos los proyectos
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Sección: En Fractal no hay espacio para lo genérico */}
+      <section className="py-32 bg-[var(--color-secondary)] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-[var(--color-secondary)]/80"></div>
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center relative z-10">
+          <h2 
+            className="text-5xl md:text-7xl font-bold mb-8 leading-tight"
+            style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+          >
+            EN FRACTAL NO HAY ESPACIO PARA LO GENÉRICO.
+          </h2>
+          
+          <p className="text-xl md:text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto">
+            Acompañamos a desarrolladores que buscan crear proyectos con visión, carácter y rentabilidad. Diseñamos con carácter, ejecutamos con visión.
+          </p>
+        </div>
+      </section>
+
+      {/* Sección: Creemos en desarrollos viables */}
+      <section className="py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Columna izquierda */}
+            <div>
+              <h2 
+                className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+              >
+                Creemos en desarrollos viables, sólidos y con identidad
+              </h2>
+              
+              <p className="text-lg text-[var(--color-secondary)]/80 mb-12 leading-relaxed">
+                Cada proyecto que desarrollamos responde a una mirada crítica, propositiva y decidida.
+              </p>
+              
+              <Link
+                href="/contactanos"
+                className="inline-block px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+              >
+                Contáctanos
+              </Link>
+            </div>
+            
+            {/* Columna derecha - Imagen y contacto */}
+            <div className="space-y-8">
+              <div className="relative h-[400px] bg-gray-100">
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-accent)]/20 to-[var(--color-secondary)]/20"></div>
+              </div>
+              
+              <div className="border-t border-gray-200 pt-8">
+                <div className="text-sm uppercase tracking-wider text-[var(--color-secondary)]/60 mb-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                  Información
+                </div>
+                <div className="space-y-3">
+                  <div>
+                    <div className="font-semibold text-[var(--color-secondary)] mb-1" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                      Claris Racc
+                    </div>
+                    <div className="text-sm text-[var(--color-secondary)]/70">
+                      Fundadora y Directora
+                    </div>
+                  </div>
+                  <div>
+                    <a href="mailto:claris.racc@gmail.com" className="text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors">
+                      claris.racc@gmail.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:3312543139" className="text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors">
+                      33 1254 3139
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

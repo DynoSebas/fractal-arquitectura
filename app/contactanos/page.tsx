@@ -8,6 +8,7 @@ export default function Contactanos() {
     email: "",
     phone: "",
     message: "",
+    contactPreference: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
@@ -36,7 +37,7 @@ export default function Contactanos() {
           type: "success",
           message: "¡Mensaje enviado exitosamente! Nos pondremos en contacto contigo pronto.",
         });
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        setFormData({ name: "", email: "", phone: "", message: "", contactPreference: "" });
       } else {
         setSubmitStatus({
           type: "error",
@@ -54,7 +55,7 @@ export default function Contactanos() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormData({
       ...formData,
@@ -63,223 +64,216 @@ export default function Contactanos() {
   };
 
   return (
-    <div className="pt-20 pb-20 bg-[var(--color-light)] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-bold font-heading text-[var(--color-secondary)] mb-4">
-            Contáctanos
+    <div className="pt-0 bg-white min-h-screen">
+      {/* Hero Section */}
+      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
+        
+        <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 text-center">
+          <h1 
+            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight"
+            style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
+          >
+            CONTÁCTANOS
           </h1>
-          <p className="text-xl text-[var(--color-secondary)]/80">
+          
+          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
             Estamos aquí para ayudarte con tus proyectos
           </p>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold font-heading text-[var(--color-secondary)] mb-6">
-              Envíanos un mensaje
-            </h2>
-
-            {submitStatus.type && (
-              <div
-                className={`mb-6 p-4 rounded-lg ${
-                  submitStatus.type === "success"
-                    ? "bg-green-50 text-green-800 border border-green-200"
-                    : "bg-red-50 text-red-800 border border-red-200"
-                }`}
+      {/* Formulario de Contacto Integrado */}
+      <section className="py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Columna izquierda - Formulario */}
+            <div>
+              <h2 
+                className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-8 leading-tight"
+                style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
               >
-                {submitStatus.message}
-              </div>
-            )}
+                Creemos en desarrollos viables, sólidos y con identidad
+              </h2>
+              
+              <p className="text-lg text-[var(--color-secondary)]/80 mb-12 leading-relaxed">
+                Cada proyecto que desarrollamos responde a una mirada crítica, propositiva y decidida.
+              </p>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-[var(--color-secondary)] mb-2"
+              {submitStatus.type && (
+                <div
+                  className={`mb-8 p-6 ${
+                    submitStatus.type === "success"
+                      ? "bg-green-50 text-green-800 border-l-4 border-green-500"
+                      : "bg-red-50 text-red-800 border-l-4 border-red-500"
+                  }`}
                 >
-                  Nombre
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-[var(--color-accent)]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent bg-white text-[var(--color-secondary)]"
-                  placeholder="Tu nombre completo"
-                />
-              </div>
+                  {submitStatus.message}
+                </div>
+              )}
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-[var(--color-secondary)] mb-2"
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-[var(--color-secondary)] mb-3 uppercase tracking-wide"
+                    style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+                  >
+                    Nombre Completo
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    placeholder="Tu nombre completo"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-[var(--color-secondary)] mb-3 uppercase tracking-wide"
+                    style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+                  >
+                    Correo
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    placeholder="tu@email.com"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium text-[var(--color-secondary)] mb-3 uppercase tracking-wide"
+                    style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+                  >
+                    Teléfono (10 dígitos)
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    placeholder="33 1234 5678"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contactPreference"
+                    className="block text-sm font-medium text-[var(--color-secondary)] mb-3 uppercase tracking-wide"
+                    style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+                  >
+                    ¿Cómo prefieres que te contacten?
+                  </label>
+                  <select
+                    id="contactPreference"
+                    name="contactPreference"
+                    value={formData.contactPreference}
+                    onChange={handleChange}
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                  >
+                    <option value="">Selecciona una opción</option>
+                    <option value="email">Correo electrónico</option>
+                    <option value="phone">Teléfono</option>
+                    <option value="whatsapp">WhatsApp</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium text-[var(--color-secondary)] mb-3 uppercase tracking-wide"
+                    style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
+                  >
+                    Mensaje
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] resize-none focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    placeholder="Cuéntanos sobre tu proyecto..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
                 >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-[var(--color-accent)]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent bg-white text-[var(--color-secondary)]"
-                  placeholder="tu@email.com"
-                />
+                  {isSubmitting ? "Enviando..." : "Enviar"}
+                </button>
+              </form>
+            </div>
+
+            {/* Columna derecha - Imagen y Contacto */}
+            <div className="space-y-12">
+              <div className="relative h-[500px] bg-gray-100">
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
               </div>
-
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-sm font-medium text-[var(--color-secondary)] mb-2"
-                >
-                  Teléfono
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-[var(--color-accent)]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent bg-white text-[var(--color-secondary)]"
-                  placeholder="Tu número de teléfono"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-[var(--color-secondary)] mb-2"
-                >
-                  Mensaje
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-[var(--color-accent)]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent bg-white text-[var(--color-secondary)] resize-none"
-                  placeholder="Cuéntanos sobre tu proyecto..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full px-8 py-4 bg-[var(--color-primary)] text-white font-semibold rounded-lg hover:bg-[var(--color-dark)] transition-colors duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? "Enviando..." : "Enviar Mensaje"}
-              </button>
-            </form>
-          </div>
-
-          {/* Contact Information */}
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold font-heading text-[var(--color-secondary)] mb-6">
-              Información de contacto
-            </h2>
-
-            <div className="space-y-6">
-              <div className="flex items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-[var(--color-primary)]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
+              
+              <div className="border-t border-gray-200 pt-8">
+                <div className="text-sm uppercase tracking-wider text-[var(--color-secondary)]/60 mb-8" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                  Información
                 </div>
-                <div className="ml-4">
-                  <p className="text-sm font-semibold text-[var(--color-secondary)] mb-1">
-                    Ubicación
-                  </p>
-                  <p className="text-[var(--color-secondary)]">
-                    Calle Siena 1092, Col. Providencia, Guadalajara, Jalisco
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-[var(--color-primary)]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-semibold text-[var(--color-secondary)] mb-1">
-                    Teléfono
-                  </p>
-                  <a
-                    href="tel:3312543139"
-                    className="text-[var(--color-primary)] hover:underline"
-                  >
-                    33 1254 3139
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-[var(--color-primary)]/10 rounded-full flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-[var(--color-primary)]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-semibold text-[var(--color-secondary)] mb-1">
-                    Email
-                  </p>
-                  <a
-                    href="mailto:claris.racc@gmail.com"
-                    className="text-[var(--color-primary)] hover:underline"
-                  >
-                    claris.racc@gmail.com
-                  </a>
+                
+                <div className="space-y-8">
+                  <div>
+                    <div className="font-semibold text-xl text-[var(--color-secondary)] mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                      Claris Racc
+                    </div>
+                    <div className="text-sm text-[var(--color-secondary)]/70 uppercase tracking-wide">
+                      Directora de desarrollo de proyectos
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <a href="mailto:claris.racc@gmail.com" className="text-lg text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors">
+                      claris.racc@gmail.com
+                    </a>
+                  </div>
+                  
+                  <div>
+                    <a href="tel:3312543139" className="text-lg text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors">
+                      33 1254 3139
+                    </a>
+                  </div>
+                  
+                  <div className="pt-8 border-t border-gray-200">
+                    <div className="text-sm text-[var(--color-secondary)]/60 uppercase tracking-wide mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                      Ubicación
+                    </div>
+                    <p className="text-[var(--color-secondary)]/80">
+                      Calle Siena 1092, Col. Providencia,<br />
+                      Guadalajara, Jalisco
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
