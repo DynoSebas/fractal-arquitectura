@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import LottieAnimation from "@/components/LottieAnimation";
 
 export default function Contactanos() {
   const [formData, setFormData] = useState({
@@ -226,10 +227,15 @@ export default function Contactanos() {
               </form>
             </div>
 
-            {/* Columna derecha - Imagen y Contacto */}
+            {/* Columna derecha - Lottie Animation y Contacto */}
             <div className="space-y-12">
-              <div className="relative h-[500px] bg-gray-100">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
+              <div className="relative h-[500px] bg-transparent">
+                <LottieAnimation 
+                  src="contactanos.json" 
+                  className="w-full h-full"
+                  loop={true}
+                  autoplay={true}
+                />
               </div>
               
               <div className="border-t border-gray-200 pt-8">

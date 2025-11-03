@@ -1,3 +1,5 @@
+import LottieAnimation from "@/components/LottieAnimation";
+
 export default function SobreNosotros() {
   return (
     <div className="pt-0 bg-white min-h-screen">
@@ -20,9 +22,14 @@ export default function SobreNosotros() {
       <section className="py-32 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Columna izquierda - Imagen */}
-            <div className="relative h-[700px] bg-gray-100">
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
+            {/* Columna izquierda - Lottie Animation */}
+            <div className="relative h-[700px] bg-transparent">
+              <LottieAnimation 
+                src="sobre-nosotros.json" 
+                className="w-full h-full"
+                loop={true}
+                autoplay={true}
+              />
             </div>
             
             {/* Columna derecha - Texto */}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LottieAnimation from "@/components/LottieAnimation";
 
 export default function Home() {
   return (
@@ -35,9 +36,14 @@ export default function Home() {
       <section className="py-32 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Columna izquierda - Imagen */}
-            <div className="relative h-[600px] bg-gray-100">
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
+            {/* Columna izquierda - Lottie Animation */}
+            <div className="relative h-[600px] bg-transparent">
+              <LottieAnimation 
+                src="socio-estrategico.json" 
+                className="w-full h-full"
+                loop={true}
+                autoplay={true}
+              />
             </div>
             
             {/* Columna derecha - Texto */}
@@ -97,20 +103,56 @@ export default function Home() {
             </div>
             
             {/* Columna derecha - Lista de servicios */}
-            <div className="space-y-6">
-              {[
-                "(01) Planeamos con visión de negocio",
-                "(02) Diseñamos con intención y carácter",
-                "(03) Ejecutamos con precisión técnica",
-                "(04) Coordinamos proyectos integrales",
-                "(05) Evaluamos viabilidad y factibilidades",
-                "(06) Integramos ingenierías y arquitectura",
-                "(07) Desarrollamos proyectos sustentables"
-              ].map((service, idx) => (
-                <div key={idx} className="text-lg text-white/90" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
-                  {service}
-                </div>
-              ))}
+            <div className="space-y-10">
+              {/* ARQUITECTURA */}
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}>
+                  ARQUITECTURA
+                </h3>
+                <ul className="space-y-2 ml-4">
+                  {["Residencial", "Comercial", "Usos Mixtos", "Corporativa"].map((item, idx) => (
+                    <li key={idx} className="text-lg text-white/80 flex items-start">
+                      <span className="mr-3 text-white/60">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* INTERIORISMO */}
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}>
+                  INTERIORISMO
+                </h3>
+                <ul className="space-y-2 ml-4">
+                  {["Residencial", "Comercial", "Usos Mixtos", "Corporativa"].map((item, idx) => (
+                    <li key={idx} className="text-lg text-white/80 flex items-start">
+                      <span className="mr-3 text-white/60">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* DISEÑO URBANO */}
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}>
+                  DISEÑO URBANO
+                </h3>
+                <ul className="space-y-2 ml-4">
+                  {[
+                    "Diseño de proyectos inmobiliarios",
+                    "Diseño de equipamiento Urbano",
+                    "Diseño y análisis de cruceros viales",
+                    "Diseño y análisis de corredores urbanos"
+                  ].map((item, idx) => (
+                    <li key={idx} className="text-lg text-white/80 flex items-start">
+                      <span className="mr-3 text-white/60">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
           
@@ -221,10 +263,15 @@ export default function Home() {
               </Link>
             </div>
             
-            {/* Columna derecha - Imagen y contacto */}
+            {/* Columna derecha - Lottie Animation y contacto */}
             <div className="space-y-8">
-              <div className="relative h-[400px] bg-gray-100">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-accent)]/20 to-[var(--color-secondary)]/20"></div>
+              <div className="relative h-[400px] bg-transparent">
+                <LottieAnimation 
+                  src="desarrollos-viables.json" 
+                  className="w-full h-full"
+                  loop={true}
+                  autoplay={true}
+                />
               </div>
               
               <div className="border-t border-gray-200 pt-8">
