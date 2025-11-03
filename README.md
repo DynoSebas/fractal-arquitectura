@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fractal Arquitectura - Sitio Web
 
-## Getting Started
+Sitio web profesional para Fractal Arquitectura, una empresa especializada en diseño, planeación y desarrollo urbano con enfoque humano y sostenible.
 
-First, run the development server:
+## 🚀 Características
+
+- **Diseño Moderno y Responsive**: Interfaz limpia y elegante adaptada para desktop y móvil
+- **Navegación Intuitiva**: Menú fijo con 4 secciones principales
+- **Portafolio de Proyectos**: Grid responsivo mostrando proyectos arquitectónicos
+- **Formulario de Contacto**: Sistema de envío de correos electrónicos integrado
+- **Paleta de Colores Personalizada**: Colores corporativos (rojos, azules y crema)
+
+## 📁 Estructura del Sitio
+
+- **Inicio** (`/`): Hero section con presentación de la empresa
+- **Portafolio** (`/portafolio`): Galería de proyectos realizados
+- **Sobre Nosotros** (`/sobre-nosotros`): Información sobre la empresa y fundadora
+- **Contáctanos** (`/contactanos`): Formulario de contacto funcional
+
+## 🛠️ Tecnologías
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **TypeScript**
+- **Tailwind CSS 4**
+- **Nodemailer** (para envío de correos)
+
+## 📦 Instalación
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Ejecutar servidor de desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ Configuración del Formulario de Contacto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Para que el formulario de contacto funcione, necesitas configurar las variables de entorno.
 
-## Learn More
+### Para Gmail:
 
-To learn more about Next.js, take a look at the following resources:
+1. Crea un archivo `.env.local` en la raíz del proyecto
+2. Obtén una "App Password" de Google:
+   - Ve a tu cuenta de Google: https://myaccount.google.com/
+   - Seguridad → Verificación en 2 pasos (debe estar activada)
+   - Contraseñas de aplicaciones → Generar nueva contraseña
+3. Agrega las siguientes variables:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=claris.racc@gmail.com
+SMTP_PASS=tu_app_password_generada
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Para otros proveedores SMTP:
 
-## Deploy on Vercel
+Ajusta las variables según tu proveedor:
+- **Host**: Dirección del servidor SMTP
+- **Port**: Puerto del servidor (generalmente 587 para TLS o 465 para SSL)
+- **User**: Tu dirección de correo
+- **Pass**: Tu contraseña o contraseña de aplicación
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎨 Paleta de Colores
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Primary (Rojo medio)**: `#BC1A12`
+- **Secondary (Azul oscuro)**: `#05334A`
+- **Accent (Azul claro)**: `#6B9EBD`
+- **Light (Crema)**: `#FCF0D6`
+- **Dark (Rojo oscuro)**: `#700004`
+
+## 📝 Tipografías
+
+- **Títulos**: Montserrat (Google Fonts)
+- **Texto**: Poppins (Google Fonts)
+
+## 🚢 Despliegue
+
+El sitio está listo para desplegarse en plataformas como Vercel, Netlify o cualquier servicio compatible con Next.js.
+
+### Desplegar en Vercel:
+
+```bash
+npm run build
+```
+
+Asegúrate de configurar las variables de entorno en tu plataforma de despliegue para que el formulario de contacto funcione correctamente.
+
+## 📄 Licencia
+
+© 2025 Fractal Arquitectura. Todos los derechos reservados.
