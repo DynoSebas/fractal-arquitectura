@@ -1,0 +1,17 @@
+[33mcommit 63c2c6ebb0f4a42ec993b4f418903acb7ffaca7e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: Sebastián Vallejo <sebastian@dynovaet.com>
+Date:   Sun Nov 2 19:24:09 2025 -0600
+
+    update: web redisign
+
+[33mcommit d62d5768f03c5220a5ef47b92cc149329f595008[m
+Author: Sebastián Vallejo <sebastian@dynovaet.com>
+Date:   Sun Nov 2 19:07:12 2025 -0600
+
+    Initial commit: Sitio web Fractal Arquitectura - Estructura completa con pÃ¡ginas, componentes y formulario de contacto
+
+[33mcommit ff4a9ccef738bf0cc65ba990f0f29b7583c73ff8[m
+Author: Sebastián Vallejo <sebastian@dynovaet.com>
+Date:   Sun Nov 2 18:33:16 2025 -0600
+
+    Initial commit from Create Next App
