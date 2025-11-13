@@ -84,7 +84,7 @@ export default function Portafolio() {
   return (
     <div className="pt-0 bg-white min-h-screen">
       {/* Hero Header */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-black overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
         
@@ -103,17 +103,17 @@ export default function Portafolio() {
       </section>
 
       {/* Filtros */}
-      <section className="py-12 bg-white border-b border-gray-100 sticky top-24 z-40">
+      <section className="py-12 bg-white border-b border-[var(--color-primary)]/20 shadow-sm shadow-[var(--color-primary)]/10 sticky top-36 z-40">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex flex-wrap gap-4 justify-center">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-3 text-sm font-medium tracking-wide uppercase transition-all duration-300 ${
+                className={`px-6 py-3 text-sm font-medium tracking-wide uppercase transition-all duration-300 rounded-full ${
                   selectedCategory === category
-                    ? "bg-[var(--color-secondary)] text-white"
-                    : "bg-gray-100 text-[var(--color-secondary)] hover:bg-gray-200"
+                    ? "bg-[var(--color-primary)] text-white shadow-lg shadow-[var(--color-primary)]/30"
+                    : "bg-white text-[var(--color-secondary)] border border-[var(--color-primary)]/40 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                 }`}
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
               >
@@ -131,16 +131,16 @@ export default function Portafolio() {
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="group cursor-pointer"
+                className="group cursor-pointer border-t-4 border-transparent hover:border-[var(--color-primary)] transition-colors duration-300"
               >
                 {/* Imagen del proyecto */}
                 <div className="relative h-[400px] bg-gray-100 mb-6 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/20 to-[var(--color-accent)]/20 group-hover:from-[var(--color-secondary)]/30 group-hover:to-[var(--color-accent)]/30 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/20 via-[var(--color-primary)]/15 to-[var(--color-accent)]/20 group-hover:from-[var(--color-secondary)]/30 group-hover:via-[var(--color-primary)]/25 group-hover:to-[var(--color-accent)]/30 transition-all duration-500"></div>
                   
                   {/* Placeholder icon */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <svg
-                      className="w-24 h-24 text-[var(--color-secondary)]/20 group-hover:text-[var(--color-secondary)]/30 transition-colors duration-500"
+                      className="w-24 h-24 text-[var(--color-primary)]/25 group-hover:text-[var(--color-primary)]/40 transition-colors duration-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -159,7 +159,7 @@ export default function Portafolio() {
                     <span
                       className={`px-4 py-2 text-xs font-semibold text-white tracking-wide uppercase ${getCategoryColor(
                         project.category
-                      )}`}
+                      )} shadow shadow-[var(--color-primary)]/30`}
                       style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
                     >
                       {project.category}
@@ -193,7 +193,7 @@ export default function Portafolio() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-[var(--color-light)]/40 border-t border-[var(--color-primary)]/20">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 
             className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
@@ -208,7 +208,7 @@ export default function Portafolio() {
           
           <a
             href="/contactanos"
-            className="inline-block px-12 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+            className="inline-block px-12 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300 shadow-md shadow-[var(--color-primary)]/25"
             style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
           >
             Contáctanos

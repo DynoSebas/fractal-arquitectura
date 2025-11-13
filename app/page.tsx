@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="pt-0">
       {/* Hero Section - Estilo minimalista con fondo oscuro */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-black overflow-hidden">
         {/* Imagen de fondo arquitectónica */}
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
@@ -23,7 +23,7 @@ export default function Home() {
           
           <Link
             href="/portafolio"
-            className="inline-block px-12 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+            className="inline-block px-12 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300 shadow-lg shadow-[var(--color-primary)]/30"
             style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
           >
             Ver Portafolio
@@ -46,7 +46,12 @@ export default function Home() {
                 className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
               >
-                Somos un socio estratégico que une diseño y funcionalidad
+                <span className="relative inline-block">
+                  <span className="absolute inset-x-0 -bottom-2 h-2 bg-[var(--color-primary)]/30 rounded-full"></span>
+                  <span className="relative">Somos un socio estratégico</span>
+                </span>
+                <br />
+                que une diseño y funcionalidad
               </h2>
               
               <p className="text-lg text-[var(--color-secondary)]/80 mb-8 leading-relaxed">
@@ -55,7 +60,7 @@ export default function Home() {
               
               <Link
                 href="/sobre-nosotros"
-                className="inline-block px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+                className="inline-block px-8 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300 shadow-md shadow-[var(--color-primary)]/25"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
               >
                 Quiero saber más
@@ -66,7 +71,7 @@ export default function Home() {
       </section>
 
       {/* Sección: Aportamos valor desde el origen */}
-      <section className="py-32 bg-[var(--color-secondary)] text-white relative overflow-hidden">
+      <section className="py-32 bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/75 to-[var(--color-secondary)] text-white relative overflow-hidden">
         {/* Elemento decorativo sutil */}
         <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-[var(--color-accent)]/10"></div>
         
@@ -80,7 +85,7 @@ export default function Home() {
               >
                 Servicios
                 <br />
-                <span className="text-white/70">Aportamos valor desde el origen</span>
+                <span className="text-[var(--color-light)]">Aportamos valor desde el origen</span>
               </h2>
               
               <p className="text-xl text-white/80 mb-8 leading-relaxed">
@@ -89,7 +94,7 @@ export default function Home() {
               
               <Link
                 href="/contactanos"
-                className="inline-block px-8 py-4 bg-white text-[var(--color-secondary)] font-semibold tracking-wide uppercase hover:bg-white/90 transition-all duration-300"
+                className="inline-block px-8 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
               >
                 Quiero saber más
@@ -107,7 +112,8 @@ export default function Home() {
                 "(06) Integramos ingenierías y arquitectura",
                 "(07) Desarrollamos proyectos sustentables"
               ].map((service, idx) => (
-                <div key={idx} className="text-lg text-white/90" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                <div key={idx} className="text-lg text-white/90 flex items-center gap-3" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                  <span className="inline-flex h-1.5 w-8 rounded-full bg-[var(--color-primary)]"></span>
                   {service}
                 </div>
               ))}
@@ -144,7 +150,7 @@ export default function Home() {
               className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
               style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
             >
-              Dominamos la arquitectura integral, sin limitarnos a ella
+              Dominamos la arquitectura integral, <span className="text-[var(--color-primary)]">sin limitarnos a ella</span>
             </h2>
             
             <p className="text-lg text-[var(--color-secondary)]/80 max-w-3xl leading-relaxed">
@@ -169,7 +175,7 @@ export default function Home() {
           <div className="mt-12 text-center">
             <Link
               href="/portafolio"
-              className="inline-block px-8 py-4 border-2 border-[var(--color-secondary)] text-[var(--color-secondary)] font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)] hover:text-white transition-all duration-300"
+              className="inline-block px-8 py-4 border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300"
               style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
             >
               Ver todos los proyectos
@@ -179,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* Sección: En Fractal no hay espacio para lo genérico */}
-      <section className="py-32 bg-[var(--color-secondary)] text-white relative overflow-hidden">
+      <section className="py-32 bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-[var(--color-secondary)] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-[var(--color-secondary)]/80"></div>
         <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center relative z-10">
           <h2 
@@ -214,7 +220,7 @@ export default function Home() {
               
               <Link
                 href="/contactanos"
-                className="inline-block px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300"
+                className="inline-block px-8 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
               >
                 Contáctanos

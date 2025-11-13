@@ -66,7 +66,7 @@ export default function Contactanos() {
   return (
     <div className="pt-0 bg-white min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-black overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
         
@@ -94,7 +94,7 @@ export default function Contactanos() {
                 className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-8 leading-tight"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
               >
-                Creemos en desarrollos viables, sólidos y con identidad
+                Creemos en desarrollos viables, <span className="text-[var(--color-primary)]">sólidos y con identidad</span>
               </h2>
               
               <p className="text-lg text-[var(--color-secondary)]/80 mb-12 leading-relaxed">
@@ -129,7 +129,7 @@ export default function Contactanos() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
                     placeholder="Tu nombre completo"
                   />
                 </div>
@@ -149,7 +149,7 @@ export default function Contactanos() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
                     placeholder="tu@email.com"
                   />
                 </div>
@@ -168,7 +168,7 @@ export default function Contactanos() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
                     placeholder="33 1234 5678"
                   />
                 </div>
@@ -186,7 +186,7 @@ export default function Contactanos() {
                     name="contactPreference"
                     value={formData.contactPreference}
                     onChange={handleChange}
-                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
                   >
                     <option value="">Selecciona una opción</option>
                     <option value="email">Correo electrónico</option>
@@ -210,7 +210,7 @@ export default function Contactanos() {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] resize-none focus:outline-none focus:border-[var(--color-secondary)] transition-colors"
+                    className="w-full px-4 py-4 border border-gray-300 bg-white text-[var(--color-secondary)] resize-none focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 transition-colors"
                     placeholder="Cuéntanos sobre tu proyecto..."
                   />
                 </div>
@@ -218,7 +218,7 @@ export default function Contactanos() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full px-8 py-4 bg-[var(--color-secondary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-secondary)]/90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-8 py-4 bg-[var(--color-primary)] text-white font-semibold tracking-wide uppercase hover:bg-[var(--color-primary)]/85 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-[var(--color-primary)]/20"
                   style={{ fontFamily: 'var(--font-montserrat), sans-serif', letterSpacing: '0.1em' }}
                 >
                   {isSubmitting ? "Enviando..." : "Enviar"}
@@ -229,10 +229,10 @@ export default function Contactanos() {
             {/* Columna derecha - Imagen y Contacto */}
             <div className="space-y-12">
               <div className="relative h-[500px] bg-gray-100">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 to-[var(--color-accent)]/10"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-secondary)]/10 via-[var(--color-primary)]/15 to-[var(--color-accent)]/10"></div>
               </div>
               
-              <div className="border-t border-gray-200 pt-8">
+              <div className="border-t border-[var(--color-primary)]/20 pt-8">
                 <div className="text-sm uppercase tracking-wider text-[var(--color-secondary)]/60 mb-8" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
                   Información
                 </div>
@@ -259,7 +259,7 @@ export default function Contactanos() {
                     </a>
                   </div>
                   
-                  <div className="pt-8 border-t border-gray-200">
+                  <div className="pt-8 border-t border-[var(--color-primary)]/20">
                     <div className="text-sm text-[var(--color-secondary)]/60 uppercase tracking-wide mb-2" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
                       Ubicación
                     </div>

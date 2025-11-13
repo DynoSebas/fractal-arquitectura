@@ -2,7 +2,7 @@ export default function SobreNosotros() {
   return (
     <div className="pt-0 bg-white min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-secondary)] to-black overflow-hidden">
+      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-black overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2070')] bg-cover bg-center opacity-20"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
         
@@ -32,7 +32,7 @@ export default function SobreNosotros() {
                   className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-6 leading-tight"
                   style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
                 >
-                  Somos Fractal Arquitectura
+                  Somos <span className="text-[var(--color-primary)]">Fractal Arquitectura</span>
                 </h2>
                 
                 <p className="text-lg text-[var(--color-secondary)]/80 leading-relaxed mb-6">
@@ -57,14 +57,14 @@ export default function SobreNosotros() {
       </section>
 
       {/* Sección: Experiencia */}
-      <section className="py-32 bg-gray-50">
+      <section className="py-32 bg-gray-50 border-y border-[var(--color-primary)]/15">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-4xl">
             <h2 
               className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-12 leading-tight"
               style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
             >
-              Nuestra Experiencia
+              Nuestra <span className="text-[var(--color-primary)]">Experiencia</span>
             </h2>
             
             <div className="space-y-6 text-lg text-[var(--color-secondary)]/80 leading-relaxed">
@@ -89,7 +89,7 @@ export default function SobreNosotros() {
                 className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-8 leading-tight"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
               >
-                Metodología de Trabajo
+                Metodología de <span className="text-[var(--color-primary)]">Trabajo</span>
               </h2>
               
               <p className="text-lg text-[var(--color-secondary)]/80 leading-relaxed mb-8">
@@ -107,7 +107,7 @@ export default function SobreNosotros() {
                 "Evaluación financiera e inmobiliaria"
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start">
-                  <div className="flex-shrink-0 w-8 h-8 bg-[var(--color-secondary)] text-white flex items-center justify-center font-bold text-sm mr-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
+                  <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white flex items-center justify-center font-bold text-sm mr-4 rounded" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </div>
                   <p className="text-lg text-[var(--color-secondary)]/80 leading-relaxed">{item}</p>
@@ -119,7 +119,7 @@ export default function SobreNosotros() {
       </section>
 
       {/* Sección: Historia */}
-      <section className="py-32 bg-[var(--color-secondary)] text-white">
+      <section className="py-32 bg-gradient-to-br from-[var(--color-secondary)] via-[var(--color-primary)]/70 to-[var(--color-secondary)] text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-4xl">
             <h2 
@@ -151,11 +151,11 @@ export default function SobreNosotros() {
                 className="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-8 leading-tight"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif', fontWeight: 800 }}
               >
-                Información de Contacto
+                Información de <span className="text-[var(--color-primary)]">Contacto</span>
               </h2>
             </div>
             
-            <div className="space-y-8 border-t border-gray-200 pt-8">
+            <div className="space-y-8 border-t border-[var(--color-primary)]/20 pt-8">
               <div>
                 <div className="text-sm uppercase tracking-wider text-[var(--color-secondary)]/60 mb-4" style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}>
                   Fundadora
